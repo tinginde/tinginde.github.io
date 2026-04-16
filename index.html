@@ -1,95 +1,364 @@
-<!doctype html>
-<html lang="en">
+﻿<!doctype html>
+<html lang="zh-Hant">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Tzu-Ting Chu | NLP Researcher & AI Engineer</title>
-  <meta name="description" content="NLP Researcher and AI Engineer specializing in trustworthy AI, knowledge graphs, and LLM applications">
-  <link rel="stylesheet" href="css/style.css">
+  <meta
+    name="description"
+    content="Tzu-Ting Chu's personal site: NLP researcher and AI engineer focused on trustworthy AI, numerical reasoning, LLM evaluation, and knowledge-aware systems."
+  />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="header-content">
-        <div class="profile-photo">
-          <img src="images/profile.jpg" alt="Tzu-Ting Chu">
-        </div>
-        <div class="header-text">
-          <h1>Tzu-Ting Chu</h1>
-          <p class="subtitle">NLP Researcher | AI Engineer</p>
-          <div class="contact-links">
-            <a href="mailto:quziting@gmail.com">📧 Email</a>
-            <a href="https://linkedin.com/in/tzuting-chu" target="_blank">🔗 LinkedIn</a>
-            <a href="https://github.com/tinginde" target="_blank">💻 GitHub</a>
-          </div>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="profile-photo">
+        <img src="images/profile.jpg" alt="Tzu-Ting Chu" />
+      </div>
+      <div class="hero-copy">
+        <p class="eyebrow">NLP Researcher | AI Engineer</p>
+        <h1>Tzu-Ting Chu</h1>
+        <p class="lead">
+          我關注的是同一個核心問題：我們如何判斷一個 AI 系統是否真的理解了它所處理的資訊，
+          而不只是產生看起來合理的答案。
+        </p>
+        <div class="contact-links">
+          <a href="mailto:quziting@gmail.com">Email</a>
+          <a href="https://linkedin.com/in/tzuting-chu" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/tinginde" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
     </div>
   </header>
-  
-  <main class="container">
-    <section class="intro">
-      <h2>About Me</h2>
-      <p>I'm an AI engineer and NLP researcher with a passion for building trustworthy AI systems. My work bridges academic research and practical applications, focusing on making AI more reliable, contextually aware, and grounded in real-world understanding.</p>
-      
-      <p>With an MSc in Computational Linguistics from the University of Stuttgart and over 2 years of AI engineering experience, I specialize in LLM applications, knowledge graph reasoning, and retrieval-augmented generation (RAG) systems. My research centers on a critical challenge: helping AI systems truly understand numbers in context—recognizing that 25°C means comfortable weather but dangerous body temperature.</p>
+
+  <main>
+    <section class="container intro-grid">
+      <article class="intro-card statement">
+        <p class="section-kicker">Core Question</p>
+        <h2>從語言理解到機器理解</h2>
+        <p>
+          我的學術與職涯路徑看似跨越文學、語言教學、計算語言學與 AI 工程，
+          但它們其實都圍繞著同一件事：理解是如何形成、如何被觀察、又如何被誤判。
+        </p>
+        <p>
+          從分析第二語言學習者的停頓現象，到研究 knowledge graph 的數值預測，再到實際部署
+          RAG 與 LLM 系統，我逐漸確信，強表現不等於真正理解，好的 AI 需要更可解釋、更可驗證的評估方法。
+        </p>
+      </article>
+
+      <article class="intro-card highlights">
+        <p class="section-kicker">At A Glance</p>
+        <ul class="compact-list">
+          <li>MSc in Computational Linguistics, University of Stuttgart</li>
+          <li>AI Software Engineer at SYSCOM since 2023</li>
+          <li>Research focus on numerical reasoning, consistency, and observability</li>
+          <li>Background spanning Taiwan, Germany, and the Netherlands</li>
+        </ul>
+      </article>
     </section>
 
-    <section class="research-interests">
-      <h2>Research Interests</h2>
-      <p>My doctoral research agenda focuses on <strong>context-sensitive numerical intelligence in AI systems</strong>. Through my master's thesis on numerical attribute prediction in knowledge graphs, I discovered that current models can perform calculations but lack numerical common sense. This insight drives my research vision:</p>
-      
-      <ul>
-        <li><strong>Numerical Understanding in LLMs:</strong> Enhancing AI's ability to comprehend context-dependent numerical meanings</li>
-        <li><strong>Knowledge Graph-Enhanced AI:</strong> Integrating structured knowledge to improve reasoning capabilities</li>
-        <li><strong>Trustworthy AI Systems:</strong> Developing robust mechanisms against adversarial attacks and ensuring reliable outputs</li>
-        <li><strong>Structured Data Processing:</strong> Enabling effective information extraction and reasoning from tabular data</li>
-      </ul>
-    </section>
-
-    <section class="background">
-      <h2>Professional Background</h2>
-      <p>I bring a unique combination of academic rigor and industry insight to AI research. My experience as an AI Software Engineer at SYSCOM Computer Engineering has given me firsthand understanding of how government and private sector organizations approach AI deployment, particularly regarding security considerations and the critical need for accurate document and data extraction.</p>
-      
-      <p>Having lived and worked across Taiwan, Germany, and the Netherlands, I've developed strong cross-cultural collaboration skills and a global perspective on AI applications. My multilingual background (Mandarin, English, German) and diverse teaching experience—from National Taiwan University to Leiden University—have shaped my ability to communicate complex technical concepts across cultural contexts.</p>
-    </section>
-
-    <section class="vision">
-      <h2>Research Vision</h2>
-      <p>I envision AI systems that don't just process information but truly understand it—systems that combine computational power with contextual awareness. My goal is to contribute to the next generation of trustworthy AI that enhances human productivity while remaining under human control, reducing hallucinations and enabling reliable real-world applications.</p>
-    </section>
-
-    <section class="projects">
-      <h2>Featured Projects</h2>
-      <div class="project-item">
-        <h3>Knowledge Graph Attribute Value Prediction with Constraints</h3>
-        <p>This project explores numerical attribute prediction within knowledge graphs by introducing constraint-aware modeling that improves contextual understanding of numerical values.</p>
-        <p><a class="project-link" href="https://tinginde.github.io/Kgc-attribute-value-prediction-with-constraints/" target="_blank" rel="noopener">View project details</a></p>
+    <section class="container focus-section">
+      <div class="section-heading">
+        <p class="section-kicker">Research Direction</p>
+        <h2>我想研究的，不只是模型會不會答對</h2>
+      </div>
+      <div class="focus-grid">
+        <article class="focus-card">
+          <h3>Numerical Understanding</h3>
+          <p>
+            探索模型是否能真正理解數值在不同情境中的意義，而不只是做表面上的模式對應。
+          </p>
+        </article>
+        <article class="focus-card">
+          <h3>LLM Evaluation</h3>
+          <p>
+            設計能揭露模型穩定性與推理一致性的評估框架，避免把單一指標誤當成理解的代理變數。
+          </p>
+        </article>
+        <article class="focus-card">
+          <h3>Knowledge-Aware AI</h3>
+          <p>
+            結合 structured knowledge、constraints 與 representation-level analysis，觀察模型真正學到的東西。
+          </p>
+        </article>
       </div>
     </section>
 
-    <section class="education">
-      <h2>Education</h2>
-      <div class="education-item">
-        <h3>MSc in Computational Linguistics</h3>
-        <p class="institution">University of Stuttgart, Germany | 2018-2022</p>
-        <p>Thesis: "Numerical Attribute Prediction in Knowledge Graphs with Constraints"</p>
+    <section class="container story-section">
+      <div class="section-heading">
+        <p class="section-kicker">Professional Story</p>
+        <h2>經歷、命題與敘事素材</h2>
       </div>
-      <div class="education-item">
-        <h3>MA in Teaching Chinese as a Second Language</h3>
-        <p class="institution">National Taiwan Normal University | 2009-2014</p>
+
+      <div class="tab-bar" role="tablist" aria-label="Profile sections">
+        <button class="tab active" type="button" data-target="timeline" aria-selected="true">時間軸</button>
+        <button class="tab" type="button" data-target="themes" aria-selected="false">研究命題</button>
+        <button class="tab" type="button" data-target="narrative" aria-selected="false">敘事框架</button>
       </div>
-      <div class="education-item">
-        <h3>BA in Chinese Literature</h3>
-        <p class="institution">National Taiwan University | 2002-2007</p>
+
+      <div id="timeline" class="tab-panel active">
+        <div class="timeline">
+          <div class="era-label">學術起點</div>
+
+          <article class="timeline-item">
+            <div class="timeline-dot blue"></div>
+            <div class="timeline-card">
+              <p class="timeline-date">2002 – 2007</p>
+              <h3>BA 中國文學｜國立台灣大學</h3>
+              <div class="tag-row">
+                <span class="tag blue">Presidential Award (Top 5%)</span>
+                <span class="tag blue">語言與文本</span>
+              </div>
+              <p>文字與語言的學術訓練起點，也是在這裡，我開始思考語言如何承載意義與理解。</p>
+            </div>
+          </article>
+
+          <div class="era-label">語言教學 × 學術研究並行</div>
+
+          <article class="timeline-item">
+            <div class="timeline-dot green"></div>
+            <div class="timeline-card accent-green">
+              <p class="timeline-date">2007 – 2018</p>
+              <h3>華語教師｜台大、萊頓大學</h3>
+              <div class="tag-row">
+                <span class="tag green">課程設計</span>
+                <span class="tag green">跨文化溝通</span>
+                <span class="tag green">學習困難診斷</span>
+              </div>
+              <p>長期在研究型大學環境教學，磨練了把複雜概念說清楚、診斷理解落差與評估學習成效的能力。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot green"></div>
+            <div class="timeline-card accent-green">
+              <p class="timeline-date">2009 – 2014</p>
+              <h3>MA 華語文教學｜國立台灣師範大學</h3>
+              <div class="tag-row">
+                <span class="tag green">Excellent Master Scholarship</span>
+                <span class="tag green">口語停頓錯誤分析</span>
+              </div>
+              <p>透過 CSL 學習者的口語停頓分析，逐步走向以資料與方法理解語言現象的研究取向。</p>
+            </div>
+          </article>
+
+          <div class="era-label">轉型：計算語言學 × 知識圖譜</div>
+
+          <article class="timeline-item">
+            <div class="timeline-dot purple"></div>
+            <div class="timeline-card accent-purple">
+              <p class="timeline-date">2018 – 2023</p>
+              <h3>MSc 計算語言學｜University of Stuttgart</h3>
+              <div class="tag-row">
+                <span class="tag purple">Knowledge Graph</span>
+                <span class="tag purple">Numerical Attribute Prediction</span>
+                <span class="tag purple">PyTorch</span>
+              </div>
+              <p>
+                碩論研究中，我觀察到加入符號約束的模型在數值預測任務上結果高度不穩定；
+                end-task metrics 無法可靠說明模型是否真的理解了結構性知識。
+              </p>
+            </div>
+          </article>
+
+          <div class="era-label">AI 工業實踐 × 自主研究</div>
+
+          <article class="timeline-item">
+            <div class="timeline-dot orange"></div>
+            <div class="timeline-card accent-orange">
+              <p class="timeline-date">2022 Jul – Sep</p>
+              <h3>Python AI 數據分析培訓</h3>
+              <div class="tag-row">
+                <span class="tag orange">scikit-learn</span>
+                <span class="tag orange">feature engineering</span>
+                <span class="tag orange">imbalanced data</span>
+              </div>
+              <p>系統性補強 ML 實作能力，於房價預測 capstone 中將 Recall 從 44% 提升至 77%。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot orange"></div>
+            <div class="timeline-card accent-orange">
+              <p class="timeline-date">2023 Aug – Present</p>
+              <h3>AI Software Engineer｜SYSCOM</h3>
+              <div class="tag-row">
+                <span class="tag orange">RAG</span>
+                <span class="tag orange">LLM 應用開發</span>
+                <span class="tag orange">Node.js / PostgreSQL</span>
+              </div>
+              <p>
+                在真實部署場景中直接面對資料品質、retrieval 失敗與輸出可追溯性問題，
+                讓我更明確看見「模型行為如何被可靠評估與解釋」的重要性。
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot teal"></div>
+            <div class="timeline-card accent-teal">
+              <p class="timeline-date">2024 – 2025</p>
+              <h3>numerical-consistency-experiment</h3>
+              <div class="tag-row">
+                <span class="tag teal">LLM Consistency Evaluation</span>
+                <span class="tag teal">Cross-paraphrase Analysis</span>
+                <span class="tag teal">Claude API</span>
+              </div>
+              <p>
+                延伸碩論的問題意識，檢驗 LLM 在不同措辭下的數值推理是否一致，
+                直接對應「表面正確不等於真正理解」的研究假說。
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot teal"></div>
+            <div class="timeline-card accent-teal">
+              <p class="timeline-date">2025 Jul</p>
+              <h3>NTU 生成式 AI / LLM 課程</h3>
+              <div class="tag-row">
+                <span class="tag teal">LLM 原理</span>
+                <span class="tag teal">Prompt Engineering</span>
+                <span class="tag teal">AI Agent</span>
+              </div>
+              <p>持續以系統化方式補充生成式 AI 理論與應用知識，維持研究與實務之間的連動。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="themes" class="tab-panel">
+        <div class="theme-grid">
+          <article class="theme-card featured">
+            <p class="theme-kicker">Core Thesis</p>
+            <h3>從語言理解到機器理解</h3>
+            <p>這不是轉行，而是用不同方法持續追問同一個問題：系統是否真的理解了資訊。</p>
+          </article>
+
+          <article class="theme-card">
+            <h3>學術背景的連貫性</h3>
+            <p>語言、教學、計算語言學、LLM evaluation 是一條連續的探索路徑，而非彼此斷裂的轉換。</p>
+          </article>
+
+          <article class="theme-card">
+            <h3>產業經驗的研究價值</h3>
+            <p>SYSCOM 的實務經驗讓我看到部署現場的痛點，也讓研究問題更具體、更可操作。</p>
+          </article>
+
+          <article class="theme-card">
+            <h3>研究取向</h3>
+            <p>我偏好 analysis-oriented 與 observability-driven 的工作方式，重視 representation-level evaluation。</p>
+          </article>
+
+          <article class="theme-card">
+            <h3>跨領域優勢</h3>
+            <p>語言教師訓練讓我更擅長解釋複雜概念、診斷理解困難，也讓我對模型失敗更敏感。</p>
+          </article>
+
+          <article class="theme-card">
+            <h3>能為實驗室帶來什麼</h3>
+            <p>我能獨立推進研究、建立 reproducible workflow，並把模糊問題轉成可驗證的實驗設計。</p>
+          </article>
+        </div>
+      </div>
+
+      <div id="narrative" class="tab-panel">
+        <div class="narrative-grid">
+          <article class="narrative-card">
+            <h3>建議的敘事弧線</h3>
+            <ol>
+              <li>在 Stuttgart 的碩論中，第一次清楚遇到「模型表現與真正理解可能分離」的評估問題。</li>
+              <li>進入業界後，這個問題在 RAG 與 LLM 系統部署上以更實際、更高風險的形式重演。</li>
+              <li>因此我想回到研究環境，更深入探索模型表示、可觀測性與穩定評估方法。</li>
+            </ol>
+          </article>
+
+          <article class="narrative-card">
+            <h3>可用開頭</h3>
+            <blockquote>
+              在碩士論文研究中，我第一次意識到一件讓我至今難以釋懷的事：即使模型在數值預測任務上達到可接受的準確率，我仍無法確定它是否真正理解了知識圖譜中的結構性關係。
+            </blockquote>
+            <blockquote>
+              我在大學學的是文學，在德國拿到計算語言學碩士，現在在軟體公司開發 AI 系統。這條路看似跳躍，但對我而言，它一直圍繞著同一個問題：我們如何判斷一個系統是否真正理解了它所處理的資訊。
+            </blockquote>
+          </article>
+
+          <article class="narrative-card caution">
+            <h3>寫作時避免</h3>
+            <ul class="compact-list">
+              <li>把路徑寫成「繞遠路」或先為非 CS 背景道歉</li>
+              <li>只堆疊技術名詞，卻沒有講清楚真正想研究的問題</li>
+              <li>用空泛的「我對 AI 很有熱情」取代具體研究動機</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="container projects-section">
+      <div class="section-heading">
+        <p class="section-kicker">Selected Work</p>
+        <h2>Projects & Education</h2>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Knowledge Graph Attribute Value Prediction with Constraints</h3>
+          <p>
+            探索在 knowledge graphs 中進行數值屬性預測時，constraint-aware modeling 能否提升模型對數值意義與結構資訊的掌握。
+          </p>
+          <a class="project-link" href="https://tinginde.github.io/Kgc-attribute-value-prediction-with-constraints/" target="_blank" rel="noopener">View project</a>
+        </article>
+
+        <article class="project-card">
+          <h3>Education</h3>
+          <ul class="education-list">
+            <li>
+              <strong>MSc in Computational Linguistics</strong>
+              <span>University of Stuttgart, Germany</span>
+            </li>
+            <li>
+              <strong>MA in Teaching Chinese as a Second Language</strong>
+              <span>National Taiwan Normal University</span>
+            </li>
+            <li>
+              <strong>BA in Chinese Literature</strong>
+              <span>National Taiwan University</span>
+            </li>
+          </ul>
+        </article>
       </div>
     </section>
   </main>
-  
+
   <footer>
-    <div class="container">
-      <p>&copy; 2025 Tzu-Ting Chu. All rights reserved.</p>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Tzu-Ting Chu</p>
+      <p>Built from a research narrative that bridges language, evaluation, and trustworthy AI.</p>
     </div>
   </footer>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const panels = document.querySelectorAll(".tab-panel");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.target;
+
+        tabs.forEach((item) => {
+          item.classList.remove("active");
+          item.setAttribute("aria-selected", "false");
+        });
+
+        panels.forEach((panel) => panel.classList.remove("active"));
+
+        tab.classList.add("active");
+        tab.setAttribute("aria-selected", "true");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
 </body>
 </html>
