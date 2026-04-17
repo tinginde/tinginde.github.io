@@ -45,7 +45,7 @@ img {
 
 .hero-inner {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 1fr;
   gap: 32px;
   align-items: center;
   padding: 36px;
@@ -54,15 +54,6 @@ img {
   border-radius: 28px;
   box-shadow: var(--shadow);
   backdrop-filter: blur(12px);
-}
-
-.profile-photo img {
-  width: 180px;
-  height: 180px;
-  object-fit: cover;
-  border-radius: 24px;
-  border: 6px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 16px 30px rgba(31, 78, 121, 0.2);
 }
 
 .eyebrow,
@@ -438,11 +429,6 @@ footer {
   .hero-inner {
     grid-template-columns: 1fr;
   }
-
-  .profile-photo {
-    justify-self: center;
-  }
-
   .footer-inner {
     flex-direction: column;
   }
@@ -481,3 +467,4 @@ footer {
     left: -24px;
   }
 }
+
