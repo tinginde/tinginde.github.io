@@ -259,7 +259,7 @@ let lastCanvas=null;
 $('makeImg').addEventListener('click',async()=>{const b=$('makeImg');b.disabled=true;b.textContent='做圖中…';
   try{lastCanvas=await makeImage();$('morningImg').src=lastCanvas.toDataURL('image/png');$('imgCard').hidden=false;$('imgCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
   b.disabled=false;b.textContent='重新做一張';});
-$('saveImg').addEventListener('click',()=>{if(!lastCanvas)return;const a=document.createElement('a');a.href=lastCanvas.toDataURL('image/png');a.download=`好厝邊-${Y}${String(M).padStart(2,'0')}${String(D).padStart(2,'0')}.png`;document.body.appendChild(a);a.click();a.remove()});
+$('saveImg').addEventListener('click',()=>{if(!lastCanvas)return;const a=document.createElement('a');a.href=lastCanvas.toDataURL('image/png');a.download=`${Y}-${String(M).padStart(2,'0')}-${String(D).padStart(2,'0')}_好厝邊早安圖.png`;document.body.appendChild(a);a.click();a.remove()});
 }
 </script>
 </body>
