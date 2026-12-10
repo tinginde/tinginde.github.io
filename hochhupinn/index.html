@@ -12,8 +12,8 @@
    PICTURE: today's calendar sheet, huge red date numeral, 節氣, and 今日宜 line
    COLOUR and TYPE: calendar red on paper white, ink green support, gold accent; Noto Serif TC for numerals, Noto Sans TC 19px body
    LAYOUT: one phone-width column, bottom tab bar with four big words, everything stacks */
-:root{color-scheme:light dark;--bg:light-dark(#efe9dd,#1b1a17);--paper:light-dark(#fffdf7,#2a2823);--ink:light-dark(#1f2a24,#f3eee2);--soft:light-dark(#5b625c,#bdb7aa);--red:light-dark(#c3302a,#ef6a5f);--green:light-dark(#255c45,#7fc9a5);--gold:light-dark(#6b6f2a,#c9cc7a);--line:light-dark(#e2dacb,#3d3a33)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#efe9dd,#1b1a17);--paper:light-dark(#fffdf7,#2a2823);--ink:light-dark(#1f2a24,#f3eee2);--soft:light-dark(#5b625c,#bdb7aa);--red:light-dark(#c3302a,#ef6a5f);--green:light-dark(#255c45,#7fc9a5);--gold:light-dark(#6b6f2a,#c9cc7a);--line:light-dark(#e2dacb,#3d3a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 .app{max-width:520px;margin:0 auto;min-height:100vh;padding:14px 14px 48px}
@@ -31,8 +31,6 @@ h2{font:900 30px/1.15 "Noto Serif TC",serif;margin:6px 0 4px;text-wrap:balance}
 .card{background:var(--paper);border-radius:10px;padding:18px;margin-top:16px;border:1px solid var(--line)}
 .card h3{margin:0 0 6px;font-size:21px}
 button,.btn{font:700 20px/1.2 "Noto Sans TC",sans-serif;min-height:56px;padding:12px 18px;border-radius:12px;border:0;background:var(--green);color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
-:root[data-theme=dark] button,:root[data-theme=dark] .btn{color:#10201a}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button,:root:not([data-theme=light]) .btn{color:#10201a}}
 button.ghost,:root button.ghost{background:transparent;color:var(--green)!important;border:2px solid var(--green)}
 button.red{background:var(--red)}
 button:focus-visible,.btn:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
