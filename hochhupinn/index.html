@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好厝邊 長輩日曆</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, unhurried, respectful; a grandchild's handwriting, not an app's sales pitch
+   IDEA: the tear-off daily calendar (撕頁日曆) that hangs in every Taiwanese kitchen
+   PICTURE: today's calendar sheet, huge red date numeral, 節氣, and 今日宜 line
+   COLOUR and TYPE: calendar red on paper white, ink green support, gold accent; Noto Serif TC for numerals, Noto Sans TC 19px body
+   LAYOUT: one phone-width column, bottom tab bar with four big words, everything stacks */
+:root{color-scheme:light;--bg:light-dark(#efe9dd,#1b1a17);--paper:light-dark(#fffdf7,#2a2823);--ink:light-dark(#1f2a24,#f3eee2);--soft:light-dark(#5b625c,#bdb7aa);--red:light-dark(#c3302a,#ef6a5f);--green:light-dark(#255c45,#7fc9a5);--gold:light-dark(#6b6f2a,#c9cc7a);--line:light-dark(#e2dacb,#3d3a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.app{max-width:520px;margin:0 auto;min-height:100vh;padding:14px 14px 48px}
+.proto{font-size:14px;color:var(--soft);text-align:center;margin:0 0 10px}
+h2{font:900 30px/1.15 "Noto Serif TC",serif;margin:6px 0 4px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 16px;font-size:17px}
+.sheet{background:var(--paper);border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 24px light-dark(#0000001a,#0006);position:relative;padding:26px 20px 22px;text-align:center;overflow:hidden}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+.ym{display:flex;justify-content:space-between;font-weight:700;color:var(--red);font-size:18px;margin-top:6px}
+.day{font:900 clamp(120px,38vw,176px)/1 "Noto Serif TC",serif;color:var(--red);margin:6px 0 0}
+.wk{font:600 26px/1.3 "Noto Serif TC",serif}
+.term{display:inline-block;margin:10px 0 4px;padding:4px 14px;border:2px solid var(--green);color:var(--green);border-radius:99px;font-weight:700;font-size:17px}
+.yi{margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:20px}
+.yi b{color:var(--green)}
+.card{background:var(--paper);border-radius:10px;padding:18px;margin-top:16px;border:1px solid var(--line)}
+.card h3{margin:0 0 6px;font-size:21px}
+button,.btn{font:700 20px/1.2 "Noto Sans TC",sans-serif;min-height:56px;padding:12px 18px;border-radius:12px;border:0;background:var(--green);color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+button.ghost,:root button.ghost{background:transparent;color:var(--green)!important;border:2px solid var(--green)}
+button.red{background:var(--red)}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.6;cursor:default}
+.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
+.lot{font:600 22px/1.7 "Noto Serif TC",serif;white-space:pre-line;margin:10px 0}
+.gua{font:900 40px/1.1 "Noto Serif TC",serif;color:var(--red)}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.vid{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start}
+.tag{font-size:15px;font-weight:700;color:var(--gold)}
+.play{width:64px;height:64px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.play svg{width:26px;height:26px;fill:#fff;margin-left:4px}
+.family{background:light-dark(#e7f1ea,#1f3329);border-radius:14px;padding:14px;font-size:17px}
+.bubble{background:var(--paper);border-radius:14px;padding:12px 14px;margin-top:8px}
+.pledge{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:light-dark(#e9f0ea,#1f2a24);color:var(--green);font-weight:700;font-size:17px;text-align:center}
+.tip{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg);font-size:18px}
+.about{margin-top:24px;background:light-dark(#e9f0ea,#1f2a24)}
+.promise{list-style:none;padding:0;margin:6px 0}.promise li{padding:6px 0 6px 34px;position:relative}.promise li::before{content:"";position:absolute;left:4px;top:13px;width:16px;height:9px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.vurl{font-size:14px;color:var(--soft)}
+.hot{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:var(--soft);margin-top:18px;justify-content:center}
+.hot b{color:var(--ink);white-space:nowrap}
+section[hidden]{display:none}
+@keyframes tear{from{transform:rotate(-3deg) translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+.sheet{animation:tear .6s ease-out}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<p class="proto">好厝邊 試用版</p>
+<p class="pledge">好厝邊永遠不會跟您要錢、密碼、驗證碼，也不會叫您點陌生連結。</p>
+
+<section id="v-today">
+  <div class="sheet" aria-label="今日日曆">
+    <div class="ym"><span id="ym"></span><span id="roc"></span></div>
+    <div class="day" id="dd"></div>
+    <div class="wk" id="wk"></div>
+    <div class="term" id="term"></div>
+    <p class="yi"><b>今日宜</b>　<span id="yi">看看今天的小籤</span></p>
+  </div>
+  <div class="card" id="lotCard">
+    <h3>今天的小籤</h3>
+    <p class="sub" style="margin:0">心裡想一件事，按下去就好。一天一支，不用錢。</p>
+    <div id="lotOut" hidden>
+      <div class="gua" id="gName"></div>
+      <div class="tag" id="gKey"></div>
+      <p class="lot" id="lotText"></p>
+      <p class="tip"><b>本週小叮嚀</b>　<span id="tipText"></span></p>
+      <div class="row"><button class="ghost" id="lotSpeak" hidden>唸給我聽</button></div>
+      <div class="row"><button id="makeImg">做成早安圖</button></div>
+      <p class="note">小籤依易經卦意寫成白話，是生活上的提醒，不是預言。</p>
+    </div>
+    <div class="row"><button id="lotBtn">看今天的籤</button></div>
+  </div>
+  <div class="card" id="imgCard" hidden>
+    <h3>做成早安圖，傳到群組</h3>
+    <p class="sub" style="margin:0 0 10px">一張圖就有今天的籤、三部好片和防詐小叮嚀。手機上用手指按住圖片，就能存起來或分享到 LINE、臉書。</p>
+    <img id="morningImg" alt="今天的早安圖" style="width:100%;border-radius:8px;border:1px solid var(--line)">
+    <div class="row"><button id="saveImg" hidden>存到手機</button></div>
+  </div>
+</section>
+
+<section id="v-videos">
+  <h2 style="margin-top:28px">今天的三部好片</h2>
+  <p class="sub">動物、小孩、健康、歷史，每天換三樣。看完記得起來動一動。</p>
+  <div id="vids"></div>
+  <p class="note">按下會打開 YouTube 搜尋這類節目。健康類只用政府、醫院和公視的影片。</p>
+</section>
+
+<section class="card about" aria-labelledby="abT">
+  <h3 id="abT">這個小日曆是什麼？</h3>
+  <ul class="promise">
+    <li>不收錢，也不賣東西</li>
+    <li>不問您的名字、電話、帳號或密碼</li>
+    <li>不會叫您匯款、加陌生 LINE 或下載東西</li>
+    <li>影片只會打開 YouTube，網址看得到</li>
+  </ul>
+  <p style="margin:8px 0 0">有人跟您說「這個日曆要錢」或「要您給資料」，那就是假的，請打 <b>165</b> 問問看。</p>
+</section>
+
+</div>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- date and solar term ---------- */
+const now=new Date();const Y=now.getFullYear(),M=now.getMonth()+1,D=now.getDate();
+const key=`${Y}-${M}-${D}`;
+const dayN=Math.floor(new Date(Y,M-1,D)/864e5);
+$('ym').textContent=`${Y} 年 ${M} 月`;$('roc').textContent=`民國 ${Y-1911} 年`;
+$('dd').textContent=D;$('wk').textContent='星期'+'日一二三四五六'[now.getDay()];
+const TERMS=[[1,5,'小寒'],[1,20,'大寒'],[2,4,'立春'],[2,19,'雨水'],[3,5,'驚蟄'],[3,20,'春分'],[4,4,'清明'],[4,20,'穀雨'],[5,5,'立夏'],[5,21,'小滿'],[6,5,'芒種'],[6,21,'夏至'],[7,7,'小暑'],[7,22,'大暑'],[8,7,'立秋'],[8,23,'處暑'],[9,7,'白露'],[9,23,'秋分'],[10,8,'寒露'],[10,23,'霜降'],[11,7,'立冬'],[11,22,'小雪'],[12,7,'大雪'],[12,21,'冬至']];
+let term='冬至';for(const [m,d,n] of TERMS){if(M>m||(M===m&&D>=d))term=n}
+const TIP={'小寒':'天冷，出門戴帽子圍巾','大寒':'早晚溫差大，起床先坐一下','立春':'春天到了，開窗透透氣','雨水':'下雨路滑，走路慢一點','驚蟄':'天氣變化大，注意保暖','春分':'晝夜一樣長，作息也規律','清明':'掃墓踏青，記得帶水','穀雨':'雨多潮濕，衣物要曬乾','立夏':'天熱了，多喝溫開水','小滿':'吃七分飽，身體輕鬆','芒種':'午後雷雨多，傘帶著','夏至':'中午別出門曬太陽','小暑':'冷氣別太低，26 度剛好','大暑':'最熱的時候，多喝水','立秋':'早晚轉涼，加件薄外套','處暑':'秋老虎還在，防中暑','白露':'早晚涼，別赤腳','秋分':'秋高氣爽，適合散步','寒露':'天乾，多吃白木耳梨子','霜降':'添衣保暖，護好膝蓋','立冬':'進補不過量，清淡為主','小雪':'洗澡水溫別太燙','大雪':'出門前先暖暖身','冬至':'吃碗湯圓，家人團圓'};
+$('term').textContent=`節氣 ${term}　${TIP[term]}`;
+
+/* ---------- 64 gua: name | 意 | 今日宜 ---------- */
+const GUA=`乾|自強不息|動動身子，做一件拖了很久的小事
+坤|厚德載物|多包容一點，也好好照顧自己
+屯|萬事起頭|新的事情，先學一小步就好
+蒙|學而時習|向人請教一個問題，一點都不丟臉
+需|耐心等待|吃頓好飯，好消息不用急
+訟|和氣為貴|遇到爭執，先退一步喝口茶
+師|有條有理|把藥盒和抽屜整理整理
+比|親近好友|打通電話給老朋友
+小畜|小有積累|把今天的小確幸記在本子上
+履|小心踏步|走路慢一點，注意地上濕滑
+泰|天地交泰|心情好，適合出門走走
+否|暫時不通|事情卡住別硬來，明天再說
+同人|志同道合|找同好一起做件事
+大有|收穫滿滿|分一點好東西給鄰居
+謙|謙和有禮|多聽少說，人緣自然好
+豫|歡喜預備|聽首老歌，跟著哼一哼
+隨|隨順自然|跟著家人的安排走走看
+蠱|整頓舊事|修好一件壞掉的小東西
+臨|親臨照顧|關心一下比你年輕的人
+觀|靜觀其變|坐在窗邊看看街景
+噬嗑|明辨是非|收到怪訊息，先問家人再說
+賁|打扮自己|穿件喜歡的衣服出門
+剝|去舊存真|清掉一樣用不到的東西
+復|重新開始|撿回一個好習慣，像早上散步
+無妄|不存妄念|天上不會掉錢，好康要小心
+大畜|厚積薄發|讀一段書，或看一部好片
+頤|好好吃飯|細嚼慢嚥，吃得清淡
+大過|量力而為|重的東西別自己搬，請人幫忙
+坎|小心水險|浴室放止滑墊，晚上留盞燈
+離|光明溫暖|曬曬太陽，把窗戶打開
+咸|心有感應|對身邊的人說一句謝謝
+恆|持之以恆|今天的運動照常做
+遯|適時退讓|人多吵雜時，找個安靜處歇歇
+大壯|精神飽滿|精神好，但別逞強
+晉|步步高升|學一樣新東西，例如用手機拍照
+明夷|韜光養晦|心情低落時，找個人說說話
+家人|家和萬事興|跟家人吃頓飯，聊聊往事
+睽|求同存異|意見不同沒關係，各退一步
+蹇|路有阻礙|今天別趕路，慢慢走
+解|雨過天青|放下一件掛心的事
+損|捨得捨得|把用不到的東西送給需要的人
+益|助人為樂|幫鄰居一個小忙
+夬|果斷拒絕|陌生人要錢、要帳號，直接說不
+姤|不期而遇|出門可能遇到老朋友
+萃|相聚一堂|去社區據點坐坐
+升|一步一步|爬幾階樓梯，膝蓋要護著
+困|暫時受困|有難處說出來，會有人幫
+井|源源不絕|多喝水，也分享一個好經驗
+革|換個新樣|試做一道沒做過的菜
+鼎|承先啟後|教孫子一件你拿手的事
+震|莫驚莫慌|遇到事情，先深呼吸三次
+艮|適可而止|手機看久了，閉眼休息一下
+漸|循序漸進|一天進步一點點就好
+歸妹|安守本分|做好自己份內的事
+豐|豐盛熱鬧|約幾個朋友喝茶
+旅|出門走走|去附近公園或市場逛逛
+巽|和風細雨|說話輕柔，家人更親
+兌|歡喜交流|說個笑話給家人聽
+渙|化開心結|跟一個鬧彆扭的人和好
+節|凡事有度|甜的鹹的都少一點
+中孚|以誠待人|真心話好好說
+小過|小事謹慎|出門前檢查瓦斯和鑰匙
+既濟|功德圓滿|好事成了，也要守住
+未濟|未完待續|好日子還在後頭`.split('\n').map(l=>{const[n,k,y]=l.split('|');return{n,k,y}});
+
+const canSpeak='speechSynthesis' in window;
+if(canSpeak)$('lotSpeak').hidden=false;
+$('saveImg').hidden=false;
+function speak(text){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+
+const TIPS=['網路上賣得特別便宜的東西，先問家人再買，貨到付款也要先看清楚。','說「保證賺錢」的投資老師都是假的，真正的老師不會拉你進群組。','自稱檢察官、警察打電話叫你轉帳或監管帳戶，一定是詐騙，掛掉打 165。','有人說是你的孫子、姪子，換了新號碼急著借錢，先打舊號碼問本人。','簡訊說你有包裹、罰單、補助要領，叫你點連結，不要點。','銀行和政府不會叫你去提款機操作，也不會要你的驗證碼。'];
+const weekN=Math.floor(dayN/7);$('tipText').textContent=TIPS[weekN%TIPS.length];
+function showLot(r){
+  $('gName').textContent=r.n+'卦';$('gKey').textContent=r.k;$('lotText').textContent=r.text;
+  $('yi').textContent=r.y;$('lotOut').hidden=false;$('lotBtn').textContent='今天的籤看過了，明天再來';$('lotBtn').disabled=true;
+}
+const saved=store.get('lot');if(saved&&saved.day===key)showLot(saved);
+
+$('lotBtn').addEventListener('click',()=>{
+  const btn=$('lotBtn');btn.disabled=true;btn.textContent='請稍等…';
+  const g=GUA[Math.floor(Math.random()*64)];
+  const BLESS=['日子一天一天過，心安就是福。','慢慢來，好事會一件一件來。','有人惦記著，心就暖了。','吃得下、睡得著，就是福氣。','笑一笑，煩惱少一半。','今天也是好日子。','身體顧好，家人就安心。','做得到的小事，就是大功德。'];
+  const text=`${g.n}卦，講的是「${g.k}」。\n今天宜：${g.y}。\n${BLESS[Math.floor(Math.random()*BLESS.length)]}`;
+  const rec={day:key,n:g.n,k:g.k,y:g.y,text};store.set('lot',rec);showLot(rec);
+});
+$('lotSpeak').addEventListener('click',()=>speak(`今天的籤是${$('gName').textContent}。${$('lotText').textContent}。本週小叮嚀：${$('tipText').textContent}`));
+
+/* ---------- videos: 動物 小孩 健康 歷史, three a day ---------- */
+const CAT={
+ '動物':[['台灣黑熊媽媽帶小熊','看看山裡的毛孩子怎麼長大','台灣黑熊 紀錄片'],['石虎過馬路','苗栗的石虎，跟我們做鄰居','石虎 紀錄片 公視'],['小企鵝第一次下水','笨手笨腳，看了會笑','小企鵝 第一次 下水']],
+ '小孩':[['小朋友第一次自己買東西','緊張又勇敢的樣子','小朋友 第一次 跑腿 買東西'],['阿公阿嬤跟孫子一起做菜','三代一起在廚房','阿嬤 孫子 一起 做菜'],['小學生的運動會','跑得滿頭大汗也開心','小學 運動會 大隊接力']],
+ '健康':[['坐在椅子上的五分鐘運動','膝蓋不痛也能動','國民健康署 長者 椅子 運動','國民健康署'],['醫師教你好好睡一覺','醫院醫師講，不是偏方','台大醫院 健康 長者 睡眠','醫學中心衛教頻道'],['預防跌倒的小運動','跟著做，走路更穩','國民健康署 預防跌倒 運動','國民健康署']],
+ '歷史':[['老台北的街道','以前的大稻埕長什麼樣子','大稻埕 歷史 老照片'],['台灣鐵道的故事','坐火車回老家的回憶','台灣 鐵道 歷史 紀錄片'],['古早味柑仔店','彈珠汽水和抽抽樂','柑仔店 古早味 懷舊']]};
+const CATS=Object.keys(CAT);
+const todayCats=CATS.filter((_,i)=>i!==dayN%4);
+$('vids').innerHTML=todayCats.map((c,i)=>{const list=CAT[c];const v=list[Math.floor(dayN/4)%list.length];return `<a class="card vid" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v[2])}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span><span class="tag">第 ${i+1} 部 · ${esc(c)}</span><h3>${esc(v[0])}</h3><span style="color:var(--soft)">${esc(v[1])}</span><div class="vurl">${v[3]?'來源：'+esc(v[3])+' · ':''}會打開 youtube.com</div></span></a>`}).join('');
+
+
+/* ---------- morning image (1080x1350) ---------- */
+function wrap(ctx,text,x,y,maxW,lh,maxLines){let line='',n=0;for(const ch of text){if(ch==='\n'){ctx.fillText(line,x,y);y+=lh;line='';if(++n>=maxLines)return y;continue}
+  if(ctx.measureText(line+ch).width>maxW&&line){ctx.fillText(line,x,y);y+=lh;line=ch;if(++n>=maxLines)return y}else line+=ch}
+  if(line){ctx.fillText(line,x,y);y+=lh}return y}
+async function makeImage(){
+  try{await document.fonts.load('900 60px "Noto Serif TC"');await document.fonts.load('500 30px "Noto Sans TC"')}catch(e){}
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  x.fillStyle='#efe9dd';x.fillRect(0,0,W,H);x.fillStyle='#fffdf7';x.fillRect(50,50,W-100,H-100);
+  x.fillStyle='#e2dacb';for(let i=50;i<W-50;i+=18)x.fillRect(i,50,10,14);
+  const serif='"Noto Serif TC",serif',sans='"Noto Sans TC",sans-serif';
+  x.fillStyle='#c3302a';x.font=`700 34px ${sans}`;x.textAlign='left';x.fillText(`${Y} 年 ${M} 月`,100,130);
+  x.textAlign='right';x.fillText($('wk').textContent,W-100,130);
+  x.textAlign='center';x.font=`900 230px ${serif}`;x.fillText(String(D),W/2,350);
+  x.fillStyle='#255c45';x.font=`700 34px ${sans}`;x.fillText($('term').textContent,W/2,420);
+  x.strokeStyle='#e2dacb';x.setLineDash([8,8]);x.beginPath();x.moveTo(100,460);x.lineTo(W-100,460);x.stroke();x.setLineDash([]);
+  x.fillStyle='#c3302a';x.font=`900 64px ${serif}`;x.fillText($('gName').textContent+'　'+$('gKey').textContent,W/2,550);
+  x.fillStyle='#1f2a24';x.font=`600 38px ${serif}`;let y=wrap(x,$("lotText").textContent.trim(),W/2,615,W-200,56,4);
+  x.fillStyle='#255c45';x.font=`700 36px ${sans}`;x.fillText('今日宜　'+$('yi').textContent,W/2,y+20);y+=90;
+  x.textAlign='left';x.fillStyle='#1f2a24';x.font=`700 36px ${sans}`;x.fillText('今天的三部好片（YouTube 搜尋）',100,y);y+=56;
+  x.font=`500 32px ${sans}`;todayCats.forEach((cat,i)=>{const l=CAT[cat];const v=l[Math.floor(dayN/4)%l.length];x.fillText(`${i+1}. ${cat}｜${v[0]}`,110,y);y+=50});
+  y+=20;x.fillStyle='#e9f0ea';x.fillRect(90,y-40,W-180,150);x.fillStyle='#1f2a24';x.font=`700 30px ${sans}`;x.fillText('本週小叮嚀',115,y);
+  x.font=`500 30px ${sans}`;wrap(x,$('tipText').textContent,115,y+46,W-240,44,2);
+  x.textAlign='center';x.fillStyle='#255c45';x.font=`700 28px ${sans}`;x.fillText("好厝邊永遠不會跟您要錢、密碼、驗證碼，也不會叫您點陌生連結",W/2,H-72);
+  return c;
+}
+let lastCanvas=null;
+$('makeImg').addEventListener('click',async()=>{const b=$('makeImg');b.disabled=true;b.textContent='做圖中…';
+  try{lastCanvas=await makeImage();$('morningImg').src=lastCanvas.toDataURL('image/png');$('imgCard').hidden=false;$('imgCard').scrollIntoView({behavior:'smooth',block:'nearest'})}catch(e){}
+  b.disabled=false;b.textContent='重新做一張';});
+$('saveImg').addEventListener('click',()=>{if(!lastCanvas)return;const a=document.createElement('a');a.href=lastCanvas.toDataURL('image/png');a.download=`${Y}-${String(M).padStart(2,'0')}-${String(D).padStart(2,'0')}_好厝邊早安圖.png`;document.body.appendChild(a);a.click();a.remove()});
+}
+</script>
+</body>
+</html>
