@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>好厝邊 長輩日曆</title>
+<title>好厝邊｜每天一支小籤</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -23,11 +23,14 @@ h2{font:900 30px/1.15 "Noto Serif TC",serif;margin:6px 0 4px;text-wrap:balance}
 .sheet{background:var(--paper);border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 24px light-dark(#0000001a,#0006);position:relative;padding:26px 20px 22px;text-align:center;overflow:hidden}
 .sheet::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
 .ym{display:flex;justify-content:space-between;font-weight:700;color:var(--red);font-size:18px;margin-top:6px}
-.day{font:900 clamp(120px,38vw,176px)/1 "Noto Serif TC",serif;color:var(--red);margin:6px 0 0}
+.day{font:900 clamp(96px,30vw,150px)/1 "Noto Serif TC",serif;color:var(--red);margin:6px 0 0}
 .wk{font:600 26px/1.3 "Noto Serif TC",serif}
 .term{display:inline-block;margin:10px 0 4px;padding:4px 14px;border:2px solid var(--green);color:var(--green);border-radius:99px;font-weight:700;font-size:17px}
 .yi{margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:20px}
 .yi b{color:var(--green)}
+button.draw{background:var(--red);font:900 30px/1.2 "Noto Serif TC",serif;min-height:76px;margin-top:16px;border-radius:16px;box-shadow:0 4px 0 light-dark(#8e1f1a,#a8423a);letter-spacing:.08em}
+button.draw:active{transform:translateY(2px);box-shadow:0 2px 0 light-dark(#8e1f1a,#a8423a)}
+.hint{margin:8px 0 0;color:var(--soft);font-size:17px}
 .card{background:var(--paper);border-radius:10px;padding:18px;margin-top:16px;border:1px solid var(--line)}
 .card h3{margin:0 0 6px;font-size:21px}
 button,.btn{font:700 20px/1.2 "Noto Sans TC",sans-serif;min-height:56px;padding:12px 18px;border-radius:12px;border:0;background:var(--green);color:#fff;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
@@ -69,12 +72,12 @@ section[hidden]{display:none}
     <div class="day" id="dd"></div>
     <div class="wk" id="wk"></div>
     <div class="term" id="term"></div>
-    <p class="yi"><b>今日宜</b>　<span id="yi">看看今天的小籤</span></p>
+    <p class="yi" id="yiLine" hidden><b>今日宜</b>　<span id="yi"></span></p>
+    <div id="drawBox"><button id="lotBtn" class="draw">抽今天的籤</button><p class="hint">一天一支，不用錢</p></div>
   </div>
-  <div class="card" id="lotCard">
-    <h3>今天的小籤</h3>
-    <p class="sub" style="margin:0">心裡想一件事，按下去就好。一天一支，不用錢。</p>
-    <div id="lotOut" hidden>
+  <div class="card" id="lotCard" hidden>
+    <h3>今天的籤</h3>
+    <div id="lotOut">
       <div class="gua" id="gName"></div>
       <div class="tag" id="gKey"></div>
       <p class="lot" id="lotText"></p>
@@ -83,7 +86,6 @@ section[hidden]{display:none}
       <div class="row"><button id="makeImg">做成早安圖</button></div>
       <p class="note">小籤依易經卦意寫成白話，是生活上的提醒，不是預言。</p>
     </div>
-    <div class="row"><button id="lotBtn">看今天的籤</button></div>
   </div>
   <div class="card" id="imgCard" hidden>
     <h3>做成早安圖，傳到群組</h3>
@@ -97,18 +99,18 @@ section[hidden]{display:none}
   <h2 style="margin-top:28px">今天的三部好片</h2>
   <p class="sub">動物、小孩、健康、歷史，每天換三樣。看完記得起來動一動。</p>
   <div id="vids"></div>
-  <p class="note">按下會打開 YouTube 搜尋這類節目。健康類只用政府、醫院和公視的影片。</p>
+  <p class="note">按下會打開 YouTube 的短影音（Shorts），一部一兩分鐘。健康類只用政府、醫院和公視的影片。</p>
 </section>
 
 <section class="card about" aria-labelledby="abT">
-  <h3 id="abT">這個小日曆是什麼？</h3>
+  <h3 id="abT">好厝邊是什麼？</h3>
   <ul class="promise">
     <li>不收錢，也不賣東西</li>
     <li>不問您的名字、電話、帳號或密碼</li>
     <li>不會叫您匯款、加陌生 LINE 或下載東西</li>
     <li>影片只會打開 YouTube，網址看得到</li>
   </ul>
-  <p style="margin:8px 0 0">有人跟您說「這個日曆要錢」或「要您給資料」，那就是假的，請打 <b>165</b> 問問看。</p>
+  <p style="margin:8px 0 0">有人跟您說「好厝邊要錢」或「要您給資料」，那就是假的，請打 <b>165</b> 問問看。</p>
 </section>
 
 </div>
@@ -206,7 +208,7 @@ const TIPS=['網路上賣得特別便宜的東西，先問家人再買，貨到�
 const weekN=Math.floor(dayN/7);$('tipText').textContent=TIPS[weekN%TIPS.length];
 function showLot(r){
   $('gName').textContent=r.n+'卦';$('gKey').textContent=r.k;$('lotText').textContent=r.text;
-  $('yi').textContent=r.y;$('lotOut').hidden=false;$('lotBtn').textContent='今天的籤看過了，明天再來';$('lotBtn').disabled=true;
+  $('yi').textContent=r.y;$('drawBox').hidden=true;$('yiLine').hidden=false;$('lotCard').hidden=false;
 }
 const saved=store.get('lot');if(saved&&saved.day===key)showLot(saved);
 
@@ -215,7 +217,7 @@ $('lotBtn').addEventListener('click',()=>{
   const g=GUA[Math.floor(Math.random()*64)];
   const BLESS=['日子一天一天過，心安就是福。','慢慢來，好事會一件一件來。','有人惦記著，心就暖了。','吃得下、睡得著，就是福氣。','笑一笑，煩惱少一半。','今天也是好日子。','身體顧好，家人就安心。','做得到的小事，就是大功德。'];
   const text=`${g.n}卦，講的是「${g.k}」。\n今天宜：${g.y}。\n${BLESS[Math.floor(Math.random()*BLESS.length)]}`;
-  const rec={day:key,n:g.n,k:g.k,y:g.y,text};store.set('lot',rec);showLot(rec);
+  const rec={day:key,n:g.n,k:g.k,y:g.y,text};store.set('lot',rec);showLot(rec);$('lotCard').scrollIntoView({behavior:'smooth',block:'start'});
 });
 $('lotSpeak').addEventListener('click',()=>speak(`今天的籤是${$('gName').textContent}。${$('lotText').textContent}。本週小叮嚀：${$('tipText').textContent}`));
 
@@ -227,7 +229,7 @@ const CAT={
  '歷史':[['老台北的街道','以前的大稻埕長什麼樣子','大稻埕 歷史 老照片'],['台灣鐵道的故事','坐火車回老家的回憶','台灣 鐵道 歷史 紀錄片'],['古早味柑仔店','彈珠汽水和抽抽樂','柑仔店 古早味 懷舊']]};
 const CATS=Object.keys(CAT);
 const todayCats=CATS.filter((_,i)=>i!==dayN%4);
-$('vids').innerHTML=todayCats.map((c,i)=>{const list=CAT[c];const v=list[Math.floor(dayN/4)%list.length];return `<a class="card vid" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v[2])}" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span><span class="tag">第 ${i+1} 部 · ${esc(c)}</span><h3>${esc(v[0])}</h3><span style="color:var(--soft)">${esc(v[1])}</span><div class="vurl">${v[3]?'來源：'+esc(v[3])+' · ':''}會打開 youtube.com</div></span></a>`}).join('');
+$('vids').innerHTML=todayCats.map((c,i)=>{const list=CAT[c];const v=list[Math.floor(dayN/4)%list.length];return `<a class="card vid" style="text-decoration:none;color:inherit" href="https://www.youtube.com/results?search_query=${encodeURIComponent(v[2]+' shorts')}&sp=EgIQCQ%253D%253D" target="_blank" rel="noopener"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span><span class="tag">第 ${i+1} 部 · ${esc(c)}</span><h3>${esc(v[0])}</h3><span style="color:var(--soft)">${esc(v[1])}</span><div class="vurl">${v[3]?'來源：'+esc(v[3])+' · ':''}會打開 youtube.com</div></span></a>`}).join('');
 
 
 /* ---------- morning image (1080x1350) ---------- */
