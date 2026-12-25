@@ -1,0 +1,22 @@
+name: 好厝邊日曆檢查
+on:
+  pull_request:
+    paths: ['hochhupinn/**', 'tests/**', '.github/workflows/check-hochhupinn.yml']
+  push:
+    branches: [main]
+    paths: ['hochhupinn/**', 'tests/**']
+  schedule:
+    - cron: '0 16 1 * *'  # 每月 2 日台灣時間 00:00 再跑一次
+  workflow_dispatch:
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save playwright@1 astronomy-engine@2
+      - run: npx playwright install --with-deps chromium
+      - name: 逐日檢查今年和明年
+        run: node tests/check_hochhupinn_calendar.mjs $(date +%Y) $(( $(date +%Y) + 1 ))
